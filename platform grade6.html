@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مدرسة القيروان الابتدائية – الصف السادس</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+:root{
+  --math:#4f46e5;--sci:#059669;--arabic:#dc2626;--eng:#d97706;
+  --gold:#f59e0b;--bg:#f0f4ff;--card:#fff;--txt:#1e293b;--sub:#64748b;
+  --radius:16px;--shadow:0 4px 20px rgba(0,0,0,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--txt);direction:rtl}
+
+header{
+  background:linear-gradient(135deg,#0f0c29,#1a1a6e,#2563eb);
+  color:#fff;padding:14px 22px;display:flex;align-items:center;gap:12px;
+  position:sticky;top:0;z-index:100;box-shadow:0 4px 18px rgba(15,12,41,.4);
+}
+.h-logo{font-size:1.8rem}
+.h-info h1{font-size:1.1rem;font-weight:900;line-height:1.2}
+.h-info p{font-size:.7rem;opacity:.7;margin-top:2px}
+.h-badge{margin-right:auto;background:var(--gold);color:#1e1b4b;font-weight:800;font-size:.68rem;padding:4px 12px;border-radius:100px}
+
+#stars-bar{background:#1a1a6e;padding:5px 22px;display:flex;align-items:center;gap:10px;font-size:.76rem;color:rgba(255,255,255,.8)}
+#stars-count{font-weight:800;color:var(--gold)}
+#stars-visual{color:var(--gold)}
+
+#tabs{display:flex;gap:8px;padding:14px 22px 0;overflow-x:auto;scrollbar-width:none}
+#tabs::-webkit-scrollbar{display:none}
+.tab-btn{flex-shrink:0;display:flex;align-items:center;gap:7px;padding:9px 18px;border:2px solid transparent;border-radius:100px;background:var(--card);font-family:inherit;font-size:.86rem;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:var(--shadow)}
+.tab-btn.math{color:var(--math)}.tab-btn.sci{color:var(--sci)}.tab-btn.arabic{color:var(--arabic)}.tab-btn.eng{color:var(--eng)}
+.tab-btn.active.math{background:var(--math);border-color:var(--math);color:#fff}
+.tab-btn.active.sci{background:var(--sci);border-color:var(--sci);color:#fff}
+.tab-btn.active.arabic{background:var(--arabic);border-color:var(--arabic);color:#fff}
+.tab-btn.active.eng{background:var(--eng);border-color:var(--eng);color:#fff}
+
+#main{display:flex;gap:16px;padding:16px 22px 50px}
+#sidebar{width:220px;flex-shrink:0;display:flex;flex-direction:column;gap:6px}
+.sidebar-title{font-size:.66rem;font-weight:800;color:var(--sub);letter-spacing:.08em;text-transform:uppercase;padding:0 4px 6px}
+.topic-btn{display:flex;align-items:center;gap:8px;padding:10px 12px;border:none;border-radius:12px;background:var(--card);font-family:inherit;font-size:.81rem;font-weight:600;color:var(--txt);cursor:pointer;box-shadow:var(--shadow);transition:all .2s;text-align:right;width:100%}
+.topic-btn .num{min-width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:900;color:#fff;flex-shrink:0}
+.topic-btn.active,.topic-btn:hover{transform:translateX(-3px)}
+#content{flex:1;min-width:0}
+.lesson-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin-bottom:16px;border-top:5px solid currentColor}
+.lesson-card h2{font-size:1.2rem;font-weight:900;display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.lesson-card h3{font-size:.92rem;font-weight:800;margin:14px 0 6px}
+.lesson-card p{font-size:.89rem;line-height:1.9}
+.kw{background:linear-gradient(120deg,#fef08a,#fde047);color:#713f12;font-weight:700;padding:1px 5px;border-radius:5px;display:inline-block}
+.cf{background:linear-gradient(120deg,#bbf7d0,#86efac);color:#14532d;font-weight:700;padding:1px 5px;border-radius:5px;display:inline-block}
+.imp{border-right:4px solid var(--gold);padding-right:10px;margin:7px 0}
+.info-box{border-radius:11px;padding:12px 14px;margin:10px 0;font-size:.86rem;line-height:1.9}
+.info-box.top{background:#fef3c7;border:1px solid #fbbf24}
+.info-box.mid{background:#ede9fe;border:1px solid #a78bfa}
+.info-box .label{font-size:.68rem;font-weight:800;letter-spacing:.06em;opacity:.6;margin-bottom:3px;display:block}
+.formula{background:linear-gradient(135deg,#0f0c29,#1a1a6e);color:#c7d2fe;font-size:.98rem;font-weight:700;padding:12px 16px;border-radius:11px;margin:10px 0;text-align:center}
+.formula span{color:#fde68a}
+.pr-top{display:inline-flex;align-items:center;gap:4px;font-size:.69rem;font-weight:800;padding:2px 9px;border-radius:100px;background:#fef3c7;color:#92400e;vertical-align:middle}
+.pr-mid{display:inline-flex;align-items:center;gap:4px;font-size:.69rem;font-weight:800;padding:2px 9px;border-radius:100px;background:#ede9fe;color:#5b21b6;vertical-align:middle}
+table.lt{width:100%;border-collapse:collapse;margin:11px 0;font-size:.83rem}
+table.lt th{background:#1a1a6e;color:#fff;padding:7px 11px;text-align:right}
+table.lt td{padding:7px 11px;border-bottom:1px solid #e2e8f0}
+table.lt tr:nth-child(even) td{background:#f8faff}
+
+#quiz-section{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px}
+#quiz-section h2{font-size:1.05rem;font-weight:900;display:flex;align-items:center;gap:8px;margin-bottom:16px}
+#quiz-types{display:flex;gap:7px;margin-bottom:18px;flex-wrap:wrap}
+.qtype-btn{padding:6px 15px;border:2px solid #e2e8f0;border-radius:100px;background:#fff;font-family:inherit;font-size:.79rem;font-weight:700;cursor:pointer;transition:all .2s;color:var(--sub)}
+
+.fc-wrap{perspective:1200px;width:100%;max-width:460px;height:210px;margin:0 auto 16px;cursor:pointer}
+.fc{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .6s}
+.fc.flip{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;box-shadow:0 6px 28px rgba(0,0,0,.12)}
+.fc-f{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff}
+.fc-b{background:linear-gradient(135deg,#059669,#0d9488);color:#fff;transform:rotateY(180deg)}
+.fc-f .hint{font-size:.7rem;opacity:.6;margin-bottom:8px}
+.fc-f .q{font-size:1.03rem;font-weight:700;line-height:1.5}
+.fc-b .a{font-size:.98rem;font-weight:700;line-height:1.5}
+.fc-b .th{font-size:.68rem;opacity:.55;margin-top:8px}
+.cnav{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:14px}
+.cnav button{width:36px;height:36px;border-radius:50%;border:none;background:#e0e7ff;color:#4f46e5;font-size:1rem;font-weight:900;cursor:pointer;transition:all .2s}
+.cnav button:hover{background:#4f46e5;color:#fff}
+.cnav .cnt{font-size:.8rem;font-weight:700;color:var(--sub)}
+
+.mq{font-size:.95rem;font-weight:700;margin-bottom:12px;line-height:1.7}
+.mo{display:grid;gap:8px}
+.mopt{display:flex;align-items:center;gap:10px;padding:10px 14px;border:2px solid #e2e8f0;border-radius:11px;cursor:pointer;transition:all .2s;font-size:.87rem;font-weight:600}
+.mopt:hover{border-color:#a5b4fc;background:#f5f3ff}
+.mopt.ok{border-color:#10b981;background:#ecfdf5;color:#065f46}
+.mopt.no{border-color:#ef4444;background:#fef2f2;color:#991b1b}
+.mopt .ml{min-width:26px;height:26px;border-radius:50%;background:#e0e7ff;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;color:#4f46e5}
+.mopt.ok .ml{background:#10b981;color:#fff}
+.mopt.no .ml{background:#ef4444;color:#fff}
+
+.tq{font-size:.95rem;font-weight:700;margin-bottom:14px;line-height:1.7}
+.to{display:flex;gap:11px}
+.tbtn{flex:1;padding:14px;border:2px solid #e2e8f0;border-radius:12px;background:#fff;font-family:inherit;font-size:1rem;font-weight:800;cursor:pointer;transition:all .2s}
+.tbtn.t{color:#059669}.tbtn.f{color:#dc2626}
+.tbtn.ok{background:#ecfdf5;border-color:#10b981}
+.tbtn.no{background:#fef2f2;border-color:#ef4444}
+
+.eq{font-size:.95rem;font-weight:700;margin-bottom:10px;line-height:1.7}
+.ea{width:100%;min-height:105px;border:2px solid #e2e8f0;border-radius:11px;padding:10px 13px;font-family:inherit;font-size:.87rem;resize:vertical;transition:border .2s;direction:rtl}
+.ea:focus{outline:none;border-color:#818cf8}
+.ma{background:#f0fdf4;border:1px solid #86efac;border-radius:11px;padding:12px 14px;margin-top:10px;font-size:.85rem;line-height:1.9;display:none}
+.ma .mat{font-weight:800;color:#166534;margin-bottom:4px}
+
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border:none;border-radius:100px;font-family:inherit;font-size:.83rem;font-weight:700;cursor:pointer;transition:all .22s}
+.bp{background:#4f46e5;color:#fff}.bp:hover{background:#3730a3}
+.bs{background:#10b981;color:#fff}.bs:hover{background:#059669}
+.bg{background:#f1f5f9;color:var(--sub)}.bg:hover{background:#e2e8f0}
+.qa{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+
+@media(max-width:720px){
+  #main{flex-direction:column;padding:12px 12px 40px}
+  #sidebar{width:100%}
+  .fc-wrap{height:190px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="h-logo">🏫</div>
+  <div class="h-info">
+    <h1>مدرسة القيروان الابتدائية</h1>
+    <p>الصف السادس — الفصل الدراسي الثاني</p>
+  </div>
+  <div class="h-badge">⭐ تعليم تفاعلي</div>
+</header>
+
+<div id="stars-bar">
+  <span>🏆 نقاطك:</span>
+  <span id="stars-count">0</span>
+  <span id="stars-visual">☆☆☆☆☆</span>
+  <span style="margin-right:auto;font-size:.72rem">أجب صحيحاً واكسب النجوم!</span>
+</div>
+
+<div id="tabs">
+  <button class="tab-btn math active" onclick="switchSubject('math',this)">➕ الرياضيات</button>
+  <button class="tab-btn sci"         onclick="switchSubject('sci',this)">🔬 العلوم</button>
+  <button class="tab-btn arabic"      onclick="switchSubject('arabic',this)">📖 اللغة العربية</button>
+  <button class="tab-btn eng"         onclick="switchSubject('eng',this)">🌐 الإنجليزية</button>
+</div>
+
+<div id="main">
+  <div id="sidebar"></div>
+  <div id="content">
+    <div id="lesson-area"></div>
+    <div id="quiz-section">
+      <h2 id="qtitle">🧩 الاختبار التفاعلي</h2>
+      <div id="quiz-types">
+        <button class="qtype-btn" id="qb-flash" onclick="setQ('flash',this)">🃏 بطاقات</button>
+        <button class="qtype-btn" id="qb-mcq"   onclick="setQ('mcq',this)">✅ اختيار متعدد</button>
+        <button class="qtype-btn" id="qb-tf"    onclick="setQ('tf',this)">✔️ صح وخطأ</button>
+        <button class="qtype-btn" id="qb-essay" onclick="setQ('essay',this)">✏️ مقالي</button>
+      </div>
+      <div id="qbody"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+
+const D = {
+math:{color:'#4f46e5',topics:[
+  {id:'int',icon:'🔢',label:'الأعداد الصحيحة',
+   les:`<h2 style="color:#4f46e5">🔢 الأعداد الصحيحة</h2><span class="pr-top">⭐ الأهم</span>
+    <div class="info-box top"><span class="label">⭐ قواعد الضرب والقسمة</span>
+      موجب × موجب = <span class="cf">موجب</span> | سالب × سالب = <span class="cf">موجب</span> | موجب × سالب = <span class="cf">سالب</span>
+    </div>
+    <p class="imp">عند جمع عددين مختلفَي الإشارة: نطرح ونأخذ إشارة <span class="kw">الأكبر مطلقاً</span>.</p>
+    <div class="formula">(−٣) × (−٤) = <span>+١٢</span> &nbsp;|&nbsp; (+٦) × (−٢) = <span>−١٢</span></div>
+    <div class="info-box mid"><span class="label">🔹 مهم</span>العدد الأكبر على خط الأعداد هو الأبعد عن الصفر في الاتجاه الموجب.<br>مثال: −٢ أكبر من −٧</div>`,
+   fl:[{q:'ناتج (−٣)×(−٤)؟',a:'١٢ — سالب×سالب=موجب'},{q:'ناتج (−٨)+(+٥)؟',a:'−٣ — نطرح ونأخذ إشارة الأكبر'},{q:'أيهما أكبر: −٢ أم −٧؟',a:'−٢ أكبر (أقرب للصفر)'},{q:'ناتج (−٢٠)÷(+٤)؟',a:'−٥'}],
+   mc:[{q:'ناتج (−٥)+(−٣)=؟',o:['٨','−٨','−٢','٢'],a:1},{q:'ناتج (−٦)×(+٢)=؟',o:['١٢','−١٢','−٨','٨'],a:1},{q:'أيهما أكبر؟',o:['−١٠','−٣','−٧','−٢٠'],a:1}],
+   tf:[{q:'سالب × سالب = سالب',a:false},{q:'(−٥) أكبر من (−٢)',a:false},{q:'(+٣)+(−٣)=صفر',a:true}],
+   es:[{q:'اشرح قاعدة إشارة ناتج ضرب الأعداد الصحيحة مع مثال لكل حالة.',m:'الحالات: (+)×(+)=+ مثل ٣×٤=١٢. (−)×(−)=+ مثل −٣×−٤=١٢. (+)×(−)=− مثل ٣×−٤=−١٢. القاعدة: إشارتان متشابهتان=موجب، مختلفتان=سالب.'}]
+  },
+  {id:'frac',icon:'½',label:'الكسور والعمليات',
+   les:`<h2 style="color:#4f46e5">½ الكسور والعمليات</h2><span class="pr-top">⭐ الأهم</span>
+    <div class="info-box top"><span class="label">⭐ الجمع والطرح</span>وحّد المقامات بإيجاد <span class="cf">م.م.أ</span> ثم اجمع أو اطرح البسطين.</div>
+    <div class="formula">أ/ب × ج/د = <span>أ×ج / ب×د</span> &nbsp;&nbsp; أ/ب ÷ ج/د = <span>أ/ب × د/ج</span></div>
+    <div class="info-box mid"><span class="label">🔹 الكسر العشري</span>٠٫٢٥=١/٤ | ٠٫٥=١/٢ | ٠٫٧٥=٣/٤ | ٠٫١=١/١٠</div>`,
+   fl:[{q:'ناتج ١/٤ + ٣/٨؟',a:'٢/٨+٣/٨=٥/٨'},{q:'ناتج ٢/٣ × ٣/٤؟',a:'٦/١٢=١/٢'},{q:'ناتج ٣/٥ ÷ ٢/٥؟',a:'٣/٥×٥/٢=٣/٢'},{q:'حوّل ٠٫٧٥ إلى كسر.',a:'٣/٤'}],
+   mc:[{q:'ناتج ١/٢+١/٣=؟',o:['٢/٥','٥/٦','٢/٦','٣/٥'],a:1},{q:'ناتج ٣/٤−١/٢=؟',o:['٢/٢','١/٤','١/٢','١/٨'],a:1},{q:'ناتج ٢/٣÷٤/٣=؟',o:['٨/٩','١/٢','٢/٤','٦/١٢'],a:1}],
+   tf:[{q:'لجمع الكسور يجب توحيد البسط',a:false},{q:'١/٢=٠٫٥',a:true},{q:'قسمة كسر=ضرب الأول في مقلوب الثاني',a:true}],
+   es:[{q:'أحمد أكل ٢/٥ البيتزا وأخوه أكل ١/٤. كم أكلا معاً؟ وكم تبقّى؟',m:'ما أكلاه=٢/٥+١/٤، م.م.أ=٢٠، =٨/٢٠+٥/٢٠=١٣/٢٠. ما تبقّى=١−١٣/٢٠=٧/٢٠.'}]
+  },
+  {id:'ratio',icon:'⚖️',label:'النسبة والتناسب والنسبة المئوية',
+   les:`<h2 style="color:#4f46e5">⚖️ النسبة والتناسب</h2><span class="pr-top">⭐ الأهم</span>
+    <p class="imp">النسبة: مقارنة كميتين بالقسمة. تُكتب أ:ب</p>
+    <div class="info-box top"><span class="label">⭐ خاصية التناسب</span>أ/ب=ج/د ← <span class="cf">أ×د=ب×ج</span></div>
+    <div class="formula">النسبة المئوية = <span>(الجزء÷الكل)×١٠٠</span></div>
+    <div class="info-box mid"><span class="label">🔹 الربح والخصم</span>الربح=سعر البيع−سعر الشراء | الخصم=السعر الأصلي×نسبة الخصم÷١٠٠</div>`,
+   fl:[{q:'المجهول في ٣/٥=س/١٠؟',a:'س=٦'},{q:'النسبة المئوية لـ٣٠ من ١٢٠؟',a:'٢٥٪'},{q:'الخصم على سلعة ٢٠٠٠ بنسبة ١٥٪؟',a:'٣٠٠'},{q:'نوع التناسب: كلما زادت السرعة قلّ الوقت؟',a:'تناسب عكسي'}],
+   mc:[{q:'إذا ٤:٦=٨:س فـ س=؟',o:['١٠','١٢','١٤','١٦'],a:1},{q:'نسبة مئوية ٤٠ من ٢٠٠=؟',o:['١٥٪','٢٠٪','٢٥٪','٤٠٪'],a:1},{q:'سلعة ١٠٠٠ وخصم ٢٠٪. السعر بعد الخصم؟',o:['٩٨٠','٨٠٠','٨٥٠','٩٠٠'],a:1}],
+   tf:[{q:'التناسب المباشر: إذا تضاعف أحد المقدارين تضاعف الآخر',a:true},{q:'٣:٤=٩:١٦',a:false},{q:'الربح=سعر الشراء−سعر البيع',a:false}],
+   es:[{q:'سيارة تقطع ٢٤٠كم في ٣ ساعات. كم تقطع في ٧ ساعات؟',m:'السرعة=٢٤٠÷٣=٨٠كم/ساعة. في ٧ ساعات: ٨٠×٧=٥٦٠كم.'}]
+  },
+  {id:'alg',icon:'🔣',label:'مقدمة في الجبر',
+   les:`<h2 style="color:#4f46e5">🔣 مقدمة في الجبر</h2><span class="pr-top">⭐ الأهم</span>
+    <p class="imp">الجبر يستخدم <span class="kw">رموزاً (متغيرات)</span> كـ س، ص لتمثيل أعداد مجهولة.</p>
+    <div class="info-box top"><span class="label">⭐ حل المعادلات</span>الهدف: عزل المتغير. <span class="cf">ما تفعله بطرف تفعله بالآخر.</span></div>
+    <div class="formula">٢س+٥=١٣ → ٢س=٨ → <span>س=٤</span></div>
+    <div class="info-box mid"><span class="label">🔹 التعبير الجبري</span>المعامل: الرقم أمام المتغير | الحدود المتشابهة: نفس المتغير بنفس الأس</div>`,
+   fl:[{q:'حل: س+٧=١٢',a:'س=٥'},{q:'حل: ٣س=٢١',a:'س=٧'},{q:'حل: ٢س−٤=١٠',a:'٢س=١٤→س=٧'},{q:'بسّط: ٣س+٢س−س',a:'٤س'}],
+   mc:[{q:'حل: ٤س+٢=١٨، إذن س=؟',o:['٣','٤','٥','٦'],a:1},{q:'بسّط: ٦ص−٢ص+٣ص=؟',o:['٥ص','٧ص','٩ص','٨ص'],a:1},{q:'الحد الثابت في ٣س+٧=؟',o:['٣','س','٧','٣س'],a:2}],
+   tf:[{q:'في المعادلة ما نفعله بطرف نفعله بالآخر',a:true},{q:'٣س و ٣ص حدان متشابهان',a:false},{q:'حل ٥س=٢٥ هو س=٥',a:true}],
+   es:[{q:'عمر أحمد ضعف عمر خالد والفارق ٨ سنوات. أوجد عمر كل منهما.',m:'خالد=س، أحمد=٢س. الفارق: ٢س−س=٨→س=٨. خالد=٨، أحمد=١٦ سنة.'}]
+  },
+  {id:'geo',icon:'📐',label:'المساحة والحجم والمحيط',
+   les:`<h2 style="color:#4f46e5">📐 المساحة والحجم</h2><span class="pr-top">⭐ الأهم</span>
+    <table class="lt"><tr><th>الشكل</th><th>المحيط</th><th>المساحة</th></tr>
+    <tr><td>المربع</td><td>٤×الضلع</td><td>ضلع²</td></tr>
+    <tr><td>المستطيل</td><td>٢(ط+ع)</td><td>ط×ع</td></tr>
+    <tr><td>المثلث</td><td>مجموع الأضلاع</td><td>½×ق×ار</td></tr>
+    <tr><td>الدائرة</td><td>٢πنق</td><td>πنق²</td></tr></table>
+    <div class="info-box top"><span class="label">⭐ الحجم</span>المكعب=<span class="cf">ح³</span> | متوازي المستطيلات=<span class="cf">ط×ع×ار</span></div>
+    <p class="imp"><span class="cf">π≈٣٫١٤</span> أو ٢٢/٧ — قيمة ثابتة لا تتغير.</p>`,
+   fl:[{q:'مساحة مثلث قاعدته ١٢ وارتفاعه ٨؟',a:'½×١٢×٨=٤٨ وحدة²'},{q:'محيط دائرة نق=٧؟',a:'٢×٢٢/٧×٧=٤٤'},{q:'حجم مكعب ضلعه ٥سم؟',a:'١٢٥سم³'},{q:'مساحة مستطيل ٨×٥؟',a:'٤٠ وحدة²'}],
+   mc:[{q:'مساحة مستطيل ٨×٥=؟',o:['٣٢','٤٠','٢٦','٤٥'],a:1},{q:'محيط مربع ضلعه ٩=؟',o:['٣٦','٢٧','٤٥','١٨'],a:0},{q:'مساحة مثلث=؟',o:['ق×ار','٢ق×ار','½×ق×ار','ق²'],a:2}],
+   tf:[{q:'مساحة المثلث=قاعدة×ارتفاع',a:false},{q:'حجم المكعب=الضلع³',a:true},{q:'π=٢٢/٧ قيمة تقريبية',a:true}],
+   es:[{q:'حديقة مستطيلة ٢٠م×١٢م. أوجد مساحتها ومحيطها وتكلفة تسويرها بـ١٥٠٠٠ دينار/م.',m:'المساحة=٢٠×١٢=٢٤٠م². المحيط=٢(٢٠+١٢)=٦٤م. التكلفة=٦٤×١٥٠٠٠=٩٦٠٠٠٠ دينار.'}]
+  },
+  {id:'stat',icon:'📊',label:'الإحصاء والاحتمالات',
+   les:`<h2 style="color:#4f46e5">📊 الإحصاء والاحتمالات</h2><span class="pr-mid">🔹 مهم</span>
+    <div class="info-box top"><span class="label">⭐ مقاييس النزعة المركزية</span>
+      <span class="cf">المتوسط</span>=مجموع القيم÷عددها | <span class="cf">الوسيط</span>=القيمة الوسطى بعد الترتيب | <span class="cf">المنوال</span>=الأكثر تكراراً | <span class="cf">المدى</span>=أكبر−أصغر
+    </div>
+    <div class="info-box mid"><span class="label">🔹 الاحتمال</span>الاحتمال=الحالات المطلوبة÷الحالات الكلية. يتراوح بين <span class="cf">٠</span> و<span class="cf">١</span></div>`,
+   fl:[{q:'متوسط: ١٠،٢٠،٣٠،٤٠،٥٠=؟',a:'١٥٠÷٥=٣٠'},{q:'احتمال إصابة ٦ بنرد؟',a:'١/٦'},{q:'مدى: ٣،٨،١٥،٢،١١=؟',a:'١٥−٢=١٣'},{q:'منوال: ٣،٥،٣،٧،٣،٩=؟',a:'٣'}],
+   mc:[{q:'متوسط: ٦،٨،١٠،١٢=؟',o:['٨','٩','١٠','١١'],a:2},{q:'احتمال عدد فردي بنرد=؟',o:['١/٢','١/٣','١/٦','٢/٣'],a:0},{q:'أي رسم للنسب المئوية؟',o:['العمودي','الخطي','الدائري','الأفقي'],a:2}],
+   tf:[{q:'الاحتمال يمكن أن يكون أكبر من ١',a:false},{q:'الوسيط هو القيمة الوسطى بعد الترتيب',a:true},{q:'المنوال قد لا يوجد إذا كانت جميع القيم مختلفة',a:true}],
+   es:[{q:'درجات ٦ طلاب: ٧٢،٨٥،٩٠،٦٠،٨٥،٩٢. أوجد المتوسط والوسيط والمنوال والمدى.',m:'المجموع=٤٨٤. المتوسط=٤٨٤÷٦≈٨٠٫٧. الترتيب:٦٠،٧٢،٨٥،٨٥،٩٠،٩٢→الوسيط=(٨٥+٨٥)÷٢=٨٥. المنوال=٨٥. المدى=٩٢−٦٠=٣٢.'}]
+  }
+]},
+sci:{color:'#059669',topics:[
+  {id:'cell',icon:'🔬',label:'الخلية ومكوناتها',
+   les:`<h2 style="color:#059669">🔬 الخلية ومكوناتها</h2><span class="pr-top">⭐ الأهم</span>
+    <p class="imp">الخلية=<span class="kw">وحدة البناء والوظيفة</span> في الكائنات الحية.</p>
+    <div class="info-box top"><span class="label">⭐ أجزاء الخلية الأساسية</span>
+      <span class="cf">الغشاء</span>: يحيط بها وينظم الدخول والخروج. <span class="cf">النواة</span>: مركز التحكم+DNA. <span class="cf">السيتوبلازم</span>: سائل هلامي. <span class="cf">الميتوكوندريا</span>: مصنع الطاقة. <span class="cf">الريبوسوم</span>: يصنع البروتينات.
+    </div>
+    <table class="lt"><tr><th>الصفة</th><th>نباتية</th><th>حيوانية</th></tr>
+    <tr><td>الجدار الخلوي</td><td>✅</td><td>❌</td></tr>
+    <tr><td>البلاستيدات</td><td>✅</td><td>❌</td></tr>
+    <tr><td>الفجوة العصارية</td><td>كبيرة</td><td>صغيرة</td></tr>
+    <tr><td>السنتريول</td><td>❌</td><td>✅</td></tr></table>`,
+   fl:[{q:'وظيفة الميتوكوندريا؟',a:'إنتاج الطاقة (ATP)'},{q:'ما يميّز الخلية النباتية؟',a:'جدار خلوي+بلاستيدات+فجوة عصارية'},{q:'أين DNA؟',a:'في نواة الخلية'},{q:'وظيفة الريبوسوم؟',a:'تصنيع البروتينات'}],
+   mc:[{q:'أي عضية تنتج الطاقة؟',o:['النواة','الريبوسوم','الميتوكوندريا','الغشاء'],a:2},{q:'الصبغة في البلاستيدات؟',o:['الميلانين','الكلوروفيل','الهيموجلوبين','الكيراتين'],a:1},{q:'الجدار الخلوي في:',o:['الحيوانية','كلتيهما','النباتية فقط','لا في أي منهما'],a:2}],
+   tf:[{q:'الخلية الحيوانية تمتلك جدارا خلويا',a:false},{q:'النواة تحتوي على DNA',a:true},{q:'السيتوبلازم مادة صلبة',a:false}],
+   es:[{q:'قارن بين الخلية النباتية والحيوانية.',m:'النباتية: جدار خلوي من السليلوز، بلاستيدات خضراء للبناء الضوئي، فجوة عصارية كبيرة. الحيوانية: لا تمتلك هذه التراكيب لكن تمتلك سنتريولات. كلتاهما: غشاء+سيتوبلازم+نواة+ميتوكوندريا+ريبوسوم.'}]
+  },
+  {id:'photo',icon:'🌱',label:'البناء الضوئي والتنفس الخلوي',
+   les:`<h2 style="color:#059669">🌱 البناء الضوئي والتنفس الخلوي</h2><span class="pr-top">⭐ الأهم</span>
+    <div class="info-box top"><span class="label">⭐ البناء الضوئي — في البلاستيدات الخضراء</span>CO₂+H₂O+ضوء → <span class="cf">جلوكوز+O₂</span></div>
+    <div class="info-box mid"><span class="label">🔹 التنفس الخلوي — في الميتوكوندريا</span>جلوكوز+O₂ → <span class="cf">CO₂+H₂O+طاقة ATP</span></div>
+    <table class="lt"><tr><th>المقارنة</th><th>البناء الضوئي</th><th>التنفس الخلوي</th></tr>
+    <tr><td>يتم في</td><td>البلاستيدات</td><td>الميتوكوندريا</td></tr>
+    <tr><td>يستهلك</td><td>CO₂، H₂O، ضوء</td><td>جلوكوز، O₂</td></tr>
+    <tr><td>ينتج</td><td>جلوكوز، O₂</td><td>CO₂، H₂O، طاقة</td></tr>
+    <tr><td>يحدث في</td><td>النباتات فقط</td><td>كل الكائنات</td></tr></table>`,
+   fl:[{q:'أين البناء الضوئي؟',a:'البلاستيدات الخضراء'},{q:'نواتج البناء الضوئي؟',a:'جلوكوز+أكسجين'},{q:'أين التنفس الخلوي؟',a:'الميتوكوندريا'},{q:'ماذا ينتج التنفس الخلوي؟',a:'CO₂+H₂O+طاقة ATP'}],
+   mc:[{q:'التنفس الخلوي يحدث في:',o:['البلاستيدات','الريبوسوم','الميتوكوندريا','النواة'],a:2},{q:'البناء الضوئي ينتج:',o:['CO₂','H₂O','O₂','ATP'],a:2},{q:'أي كائن يقوم بالبناء الضوئي؟',o:['الإنسان','الأسماك','النباتات','الفطريات'],a:2}],
+   tf:[{q:'التنفس الخلوي يحدث فقط في النباتات',a:false},{q:'البناء الضوئي يستهلك ضوء الشمس',a:true},{q:'الميتوكوندريا مكان البناء الضوئي',a:false}],
+   es:[{q:'قارن بين البناء الضوئي والتنفس الخلوي من حيث المكان والمواد والنواتج.',m:'البناء الضوئي: في البلاستيدات، يستهلك CO₂+H₂O+ضوء، ينتج جلوكوز+O₂. التنفس: في الميتوكوندريا، يستهلك جلوكوز+O₂، ينتج CO₂+H₂O+طاقة. نواتج أحدهما مواد للآخر.'}]
+  },
+  {id:'forces',icon:'⚡',label:'القوى والحركة والطاقة',
+   les:`<h2 style="color:#059669">⚡ القوى والحركة والطاقة</h2><span class="pr-top">⭐ الأهم</span>
+    <p class="imp">القوة: تأثير يُغيّر حالة الجسم. وحدتها: <span class="cf">النيوتن (N)</span></p>
+    <div class="info-box top"><span class="label">⭐ قوانين نيوتن</span>
+      الأول: الجسم يبقى ساكناً أو متحركاً ما لم تؤثر عليه قوة.<br>
+      الثاني: <span class="cf">F=m×a</span> | الثالث: لكل فعل رد فعل مساوٍ ومعاكس.
+    </div>
+    <p class="imp"><span class="cf">قانون حفظ الطاقة</span>: الطاقة لا تُخلق ولا تُفنى، بل تتحول من صورة لأخرى.</p>`,
+   fl:[{q:'قانون نيوتن الثاني؟',a:'F=m×a (قوة=كتلة×تسارع)'},{q:'جسم كتلته ١٠كجم وتسارعه ٤م/ث²؟',a:'القوة=٤٠ نيوتن'},{q:'ما طاقة الوضع؟',a:'الطاقة المخزنة بسبب ارتفاع الجسم'},{q:'الفرق بين الكتلة والوزن؟',a:'الكتلة ثابتة، الوزن يتغير بالجاذبية'}],
+   mc:[{q:'قوة جسم ٨كجم وتسارع ٥م/ث²=؟',o:['١٣N','٤٠N','٣N','٤٥N'],a:1},{q:'طاقة السيارة أثناء الحركة؟',o:['وضع','كيميائية','حركية','كهربائية'],a:2},{q:'وحدة القوة؟',o:['الكيلوجرام','الجول','النيوتن','الواط'],a:2}],
+   tf:[{q:'الوزن والكتلة شيء واحد',a:false},{q:'الطاقة تُفنى عند الاستخدام',a:false},{q:'وحدة القوة هي النيوتن',a:true}],
+   es:[{q:'اشرح قانون حفظ الطاقة مع مثالين.',m:'الطاقة لا تُخلق ولا تُفنى بل تتحول. مثال١: مصباح يحول كهربائية→ضوئية+حرارية. مثال٢: سيارة تحول كيميائية (وقود)→حركية.'}]
+  },
+  {id:'matter',icon:'⚗️',label:'المادة وخواصها وتحولاتها',
+   les:`<h2 style="color:#059669">⚗️ المادة وخواصها وتحولاتها</h2><span class="pr-top">⭐ الأهم</span>
+    <div class="info-box top"><span class="label">⭐ حالات المادة</span>
+      <span class="cf">الصلبة</span>: شكل وحجم ثابتان. <span class="cf">السائلة</span>: حجم ثابت+شكل يتغير. <span class="cf">الغازية</span>: شكل وحجم يتغيران.
+    </div>
+    <table class="lt"><tr><th>التحول</th><th>من</th><th>إلى</th></tr>
+    <tr><td>الانصهار</td><td>صلبة</td><td>سائلة</td></tr>
+    <tr><td>التجمّد</td><td>سائلة</td><td>صلبة</td></tr>
+    <tr><td>التبخّر</td><td>سائلة</td><td>غازية</td></tr>
+    <tr><td>التكثّف</td><td>غازية</td><td>سائلة</td></tr>
+    <tr><td>التسامي</td><td>صلبة</td><td>غازية مباشرة</td></tr></table>`,
+   fl:[{q:'ما حالة المادة ذات الشكل والحجم الثابتين؟',a:'الحالة الصلبة'},{q:'اسم تحول السائل إلى غاز؟',a:'التبخّر'},{q:'اسم تحول الصلب إلى سائل؟',a:'الانصهار'},{q:'ما التسامي؟',a:'تحول مباشر من صلب إلى غاز'}],
+   mc:[{q:'تحول الغاز إلى سائل يسمى:',o:['التبخّر','الانصهار','التكثّف','التجمّد'],a:2},{q:'أي من التالي خاصية كيميائية؟',o:['اللون','الكثافة','الصدأ','نقطة الغليان'],a:2},{q:'الغاز يختلف عن السائل بأنه:',o:['له حجم ثابت','له شكل ثابت','يملأ الوعاء','أثقل منه'],a:2}],
+   tf:[{q:'السائل له شكل وحجم ثابتان',a:false},{q:'التسامي تحول مباشر من صلب إلى غاز',a:true},{q:'الصدأ خاصية فيزيائية',a:false}],
+   es:[{q:'اشرح تحولات المادة الخمسة مع مثال لكل منها.',m:'١-الانصهار:ثلج→ماء. ٢-التجمد:ماء→ثلج. ٣-التبخر:ماء→بخار. ٤-التكثف:بخار→قطرات. ٥-التسامي:اليود صلب→غاز مباشرة.'}]
+  },
+  {id:'earth',icon:'🌍',label:'الأرض والمجموعة الشمسية',
+   les:`<h2 style="color:#059669">🌍 الأرض والمجموعة الشمسية</h2><span class="pr-mid">🔹 مهم</span>
+    <div class="info-box top"><span class="label">⭐ ترتيب الكواكب</span><span class="cf">عطارد–الزهرة–الأرض–المريخ–المشتري–زحل–أورانوس–نبتون</span></div>
+    <p class="imp">الحركة المحورية: الأرض تدور حول نفسها في <span class="kw">٢٤ ساعة</span> → يوم وليل.<br>
+    الحركة الانتقالية: حول الشمس في <span class="kw">٣٦٥ يوماً</span> → الفصول الأربعة.</p>
+    <div class="info-box mid"><span class="label">🔹 طبقات الأرض</span>القشرة → الوشاح → اللب الخارجي (سائل) → اللب الداخلي (صلب)</div>`,
+   fl:[{q:'عدد كواكب المجموعة الشمسية؟',a:'٨ كواكب'},{q:'سبب الليل والنهار؟',a:'دوران الأرض حول محورها في ٢٤ ساعة'},{q:'سبب الفصول؟',a:'دوران الأرض حول الشمس وميل محورها'},{q:'الكوكب الأقرب للشمس؟',a:'عطارد'}],
+   mc:[{q:'أكثر طبقات الأرض حرارة؟',o:['القشرة','الوشاح','اللب الخارجي','اللب الداخلي'],a:3},{q:'أكبر كوكب في المجموعة الشمسية؟',o:['زحل','المشتري','أورانوس','نبتون'],a:1},{q:'الفصول تنتج عن:',o:['دوران الأرض حول محورها','دورة القمر','دوران الأرض حول الشمس','الجاذبية'],a:2}],
+   tf:[{q:'الأرض تدور حول محورها في ٢٤ ساعة',a:true},{q:'القمر كوكب',a:false},{q:'المشتري أكبر كواكب المجموعة الشمسية',a:true}],
+   es:[{q:'فسّر سبب تعاقب الفصول الأربعة.',m:'الأرض تدور حول الشمس في مدار بيضاوي ومحورها مائل ٢٣٫٥ درجة. عند ميل نصف الكرة الشمالي نحو الشمس: صيف. وعند ابتعاده: شتاء. الأوضاع المتوسطة: ربيع وخريف.'}]
+  }
+]},
+arabic:{color:'#dc2626',topics:[
+  {id:'nahw1',icon:'📝',label:'الجملة الاسمية والفعلية',
+   les:`<h2 style="color:#dc2626">📝 الجملة الاسمية والفعلية</h2><span class="pr-top">⭐ الأهم</span>
+    <table class="lt"><tr><th>النوع</th><th>تبدأ بـ</th><th>ركناها</th><th>مثال</th></tr>
+    <tr><td>اسمية</td><td>اسم</td><td>مبتدأ+خبر</td><td>الطالبُ مجتهدٌ</td></tr>
+    <tr><td>فعلية</td><td>فعل</td><td>فعل+فاعل</td><td>نجحَ الطالبُ</td></tr></table>
+    <div class="info-box top"><span class="label">⭐ علامات الإعراب</span>
+      <span class="cf">الفاعل</span>: مرفوع (ضمة) | <span class="cf">المفعول به</span>: منصوب (فتحة) | <span class="cf">المضاف إليه</span>: مجرور (كسرة)
+    </div>`,
+   fl:[{q:'إعراب "الطالبُ" في "كتبَ الطالبُ الواجبَ"؟',a:'فاعل مرفوع وعلامة رفعه الضمة'},{q:'إعراب "الواجبَ"؟',a:'مفعول به منصوب وعلامة نصبه الفتحة'},{q:'ركنا الجملة الاسمية؟',a:'المبتدأ والخبر'},{q:'علامة الجر؟',a:'الكسرة'}],
+   mc:[{q:'في "قرأَ أحمدُ الكتابَ" إعراب "أحمد"؟',o:['مبتدأ','فاعل','مفعول به','خبر'],a:1},{q:'أي من التالي جملة اسمية؟',o:['يلعب الأطفال','المعلمُ مخلصٌ','رسمت الفنانة','ينام الطفل'],a:1},{q:'الجملة الفعلية تبدأ بـ:',o:['اسم','حرف','فعل','ضمير'],a:2}],
+   tf:[{q:'المفعول به دائماً مرفوع',a:false},{q:'الجملة الفعلية تبدأ بفعل',a:true},{q:'المبتدأ والخبر كلاهما مرفوعان',a:true}],
+   es:[{q:'أعرب: "رسمَ الفنانُ لوحةً جميلةً".',m:'رسمَ: فعل ماضٍ مبني على الفتح. الفنانُ: فاعل مرفوع علامته الضمة. لوحةً: مفعول به منصوب علامته الفتحة التنوينية. جميلةً: نعت منصوب علامته الفتحة التنوينية.'}]
+  },
+  {id:'nahw2',icon:'🔤',label:'الاسم المعرب والمبني',
+   les:`<h2 style="color:#dc2626">🔤 الاسم المعرب والمبني</h2><span class="pr-top">⭐ الأهم</span>
+    <div class="info-box top"><span class="label">⭐ الفرق</span>
+      <span class="cf">المعرب</span>: تتغير حركة آخره (كتابٌ/كتاباً/كتابٍ).<br>
+      <span class="cf">المبني</span>: لا تتغير حركة آخره: الضمائر، أسماء الإشارة، الأسماء الموصولة.
+    </div>
+    <div class="info-box mid"><span class="label">🔹 النكرة والمعرفة</span>
+      نكرة: غير محدد (كتابٌ). معرفة: محدد — الضمير، العَلَم، أسماء الإشارة، ذو (أل).
+    </div>`,
+   fl:[{q:'مثال على اسم مبني؟',a:'هو، هي، هذا، الذي'},{q:'الفرق بين النكرة والمعرفة؟',a:'النكرة غير محددة، المعرفة محددة'},{q:'أيهما مبني: كتاب أم هو؟',a:'"هو" مبني لأنه ضمير'},{q:'أنواع الاسم المبني؟',a:'الضمائر، أسماء الإشارة، الأسماء الموصولة'}],
+   mc:[{q:'"الذي" اسم:',o:['معرب','مبني','فعل','حرف'],a:1},{q:'أي من التالي معرفة؟',o:['رجلٌ','كتابٌ','القلمُ','مدينةٌ'],a:2},{q:'"هذا" نوعه:',o:['ضمير','اسم إشارة','اسم موصول','علم'],a:1}],
+   tf:[{q:'الضمائر أسماء مبنية',a:true},{q:'الاسم المعرب لا تتغير حركة آخره',a:false},{q:'"الولد" معرفة لأن أوله (أل)',a:true}],
+   es:[{q:'ما الاسم المبني؟ اذكر أنواعه مع مثال.',m:'الاسم المبني: ما لا تتغير حركة آخره. أنواعه: ١-الضمائر: أنا/هو (بنيتُ أنا البيتَ). ٢-أسماء الإشارة: هذا/تلك. ٣-الأسماء الموصولة: الذي/التي. ٤-أسماء الاستفهام: من/ما/كيف.'}]
+  },
+  {id:'balagha',icon:'🌺',label:'البلاغة: التشبيه والاستعارة',
+   les:`<h2 style="color:#dc2626">🌺 البلاغة</h2><span class="pr-top">⭐ الأهم</span>
+    <div class="info-box top"><span class="label">⭐ أركان التشبيه الأربعة</span>
+      <span class="cf">المشبَّه</span>: ما نريد تشبيهه. <span class="cf">المشبَّه به</span>: ما شبّهناه به. <span class="cf">الأداة</span>: كـ، مثل، كأن. <span class="cf">وجه الشبه</span>: الصفة المشتركة.
+    </div>
+    <table class="lt"><tr><th>النوع</th><th>التعريف</th><th>المثال</th></tr>
+    <tr><td>التشبيه</td><td>أركانه الأربعة موجودة</td><td>العلم كالنور هداية</td></tr>
+    <tr><td>الاستعارة</td><td>تشبيه حُذف أحد طرفيه وأداته</td><td>يزرع العلماء المعرفة</td></tr>
+    <tr><td>الكناية</td><td>تعبير يُقصد به معنى مجازي</td><td>طويل النجاد=شجاع</td></tr></table>`,
+   fl:[{q:'أركان التشبيه الأربعة؟',a:'المشبّه، المشبّه به، الأداة، وجه الشبه'},{q:'في "محمد كالأسد شجاعة" وجه الشبه؟',a:'الشجاعة'},{q:'الفرق بين التشبيه والاستعارة؟',a:'التشبيه له أداة، الاستعارة حُذفت أداتها وأحد طرفيها'},{q:'مثال على استعارة؟',a:'يسبح الطالب في بحر العلم'}],
+   mc:[{q:'"رأيت أسداً يخطب" الصورة البلاغية؟',o:['تشبيه','كناية','استعارة','جناس'],a:2},{q:'أداة التشبيه في "كأن النجوم لآلئ"؟',o:['كـ','مثل','كأن','يشبه'],a:2},{q:'وجه الشبه في "العلم نور"؟',o:['الصلابة','الهداية والإضاءة','السرعة','الارتفاع'],a:1}],
+   tf:[{q:'الاستعارة تشبيه ذُكرت فيه الأداة',a:false},{q:'وجه الشبه هو الصفة المشتركة',a:true},{q:'الكناية تعبير بمعناه الحرفي المباشر',a:false}],
+   es:[{q:'حلّل: "الأم شمعة تحترق لتنير دروب أبنائها".',m:'استعارة تصريحية. المشبّه: الأم. المشبّه به: الشمعة. وجه الشبه: التضحية والعطاء لإضاءة طريق الآخرين. سر الجمال: التعبير عن تضحية الأم بصورة حسية مؤثرة.'}]
+  },
+  {id:'writing',icon:'✍️',label:'التعبير الكتابي والوظيفي',
+   les:`<h2 style="color:#dc2626">✍️ التعبير الكتابي والوظيفي</h2><span class="pr-top">⭐ الأهم</span>
+    <div class="info-box top"><span class="label">⭐ عناصر الفقرة الجيدة</span>
+      ١- <span class="cf">جملة الموضوع</span>: الفكرة الرئيسية. ٢- <span class="cf">الجمل الداعمة</span>: شرح وتفصيل. ٣- <span class="cf">جملة الختام</span>: تلخيص وإنهاء.
+    </div>
+    <p class="imp">أنواع التعبير: <span class="kw">وصفي</span> | <span class="kw">سردي</span> | <span class="kw">حجاجي (إقناعي)</span></p>
+    <div class="info-box mid"><span class="label">🔹 الرسالة الرسمية</span>المرسِل | التاريخ | المرسَل إليه | الموضوع | التحية | المحتوى | الختام والتوقيع</div>`,
+   fl:[{q:'عناصر الفقرة الجيدة؟',a:'جملة الموضوع+الجمل الداعمة+جملة الختام'},{q:'الفرق بين الوصفي والسردي؟',a:'الوصفي يصف، السردي يروي أحداثاً بتسلسل'},{q:'أبرز عناصر الرسالة الرسمية؟',a:'المرسِل+التاريخ+الموضوع+المحتوى+التوقيع'},{q:'ما التعبير الحجاجي؟',a:'أسلوب يُقنع القارئ برأي بالحجج والأدلة'}],
+   mc:[{q:'أول عنصر في الفقرة الجيدة؟',o:['جملة الختام','الجمل الداعمة','جملة الموضوع','الحجج'],a:2},{q:'تعبير يروي أحداثاً بتسلسل؟',o:['وصفي','حجاجي','سردي','تقرير'],a:2},{q:'الرسالة الرسمية تتميز بـ:',o:['المرسِل','اللغة الرسمية','الموضوع','الطول'],a:1}],
+   tf:[{q:'التعبير الحجاجي يهدف للإقناع',a:true},{q:'جملة الختام تأتي في بداية الفقرة',a:false},{q:'الرسالة غير الرسمية تستخدم لغة علمية',a:false}],
+   es:[{q:'اكتب فقرة وصفية (٥ جمل) عن مدرستك.',m:'مدرسة القيروان الابتدائية صرح علمي شامخ يفيض بالحياة. تتميز ببنائها الأنيق وفصولها الواسعة. تزيّن ساحتها أشجار وارفة الظلال. يسود فيها جو التعاون بين الطلاب والمعلمين. تبقى منارةً للعلم ودرباً نحو المستقبل.'}]
+  },
+  {id:'reading',icon:'📚',label:'القراءة والفهم والاستيعاب',
+   les:`<h2 style="color:#dc2626">📚 القراءة والفهم</h2><span class="pr-top">⭐ الأهم</span>
+    <div class="info-box top"><span class="label">⭐ مستويات الفهم القرائي</span>
+      <span class="cf">الحرفي</span>: ما صُرِّح به مباشرة. <span class="cf">الاستنتاجي</span>: ما يُفهم ضمنياً. <span class="cf">التقييمي</span>: إصدار حكم أو رأي.
+    </div>
+    <p class="imp"><span class="kw">الفكرة الرئيسية</span>: الموضوع المحوري. <span class="kw">الأفكار الفرعية</span>: تدعم الرئيسية.</p>
+    <div class="info-box mid"><span class="label">🔹 أنواع النصوص</span>سردي | وصفي | حجاجي | تعليمي | شعري</div>`,
+   fl:[{q:'ما الفهم الاستنتاجي؟',a:'استخلاص معنى لم يُذكر صراحة لكن يُفهم من السياق'},{q:'ما الفكرة الرئيسية؟',a:'الموضوع الأساسي الذي يدور حوله النص'},{q:'كيف نفهم كلمة جديدة من السياق؟',a:'نقرأ الجملة المحيطة ونستنتج معناها'},{q:'أنواع النصوص؟',a:'سردي، وصفي، حجاجي، تعليمي، شعري'}],
+   mc:[{q:'الفكرة المحورية للنص تسمى:',o:['الفكرة الفرعية','الخاتمة','الفكرة الرئيسية','العنوان'],a:2},{q:'نص يصف مكاناً بدقة يسمى:',o:['سردياً','وصفياً','حجاجياً','شعرياً'],a:1},{q:'الفهم الذي يتطلب إصدار حكم؟',o:['حرفي','استنتاجي','تقييمي','لغوي'],a:2}],
+   tf:[{q:'الأفكار الفرعية تدعم الفكرة الرئيسية',a:true},{q:'الفهم الحرفي يعتمد على ما كُتب صراحة',a:true},{q:'النص الشعري يخلو من الصور البلاغية',a:false}],
+   es:[{q:'ما الفرق بين الفهم الحرفي والاستنتاجي؟ اعطِ مثالاً.',m:'الحرفي: ما صُرح به. مثال: "سافر أحمد إلى بغداد" → نفهم أحمد في بغداد. الاستنتاجي: ما يُفهم ضمناً. مثال: "وجد ملابسه مبللة" → نستنتج أنه خرج بالمطر.'}]
+  }
+]},
+eng:{color:'#d97706',topics:[
+  {id:'tenses',icon:'⏰',label:'Verb Tenses',
+   les:`<h2 style="color:#d97706">⏰ Verb Tenses</h2><span class="pr-top">⭐ Most Important</span>
+    <table class="lt"><tr><th>Tense</th><th>Form</th><th>Signal Words</th></tr>
+    <tr><td>Simple Present</td><td>V / V+s</td><td>always, usually, every day</td></tr>
+    <tr><td>Present Continuous</td><td>am/is/are+V-ing</td><td>now, at the moment</td></tr>
+    <tr><td>Simple Past</td><td>V+ed / irregular</td><td>yesterday, ago, last</td></tr>
+    <tr><td>Present Perfect</td><td>have/has+V3</td><td>already, just, yet, ever</td></tr>
+    <tr><td>Future Simple</td><td>will+V</td><td>tomorrow, next, soon</td></tr></table>
+    <div class="info-box top"><span class="label">⭐ Key Irregular Verbs</span>go→went | come→came | write→wrote | eat→ate | see→saw | take→took | give→gave</div>`,
+   fl:[{q:'Tense: "She is reading right now"?',a:'Present Continuous (is+verb-ing)'},{q:'Signal words for Simple Past?',a:'yesterday, ago, last week'},{q:'Past of "go"?',a:'"went" (irregular)'},{q:'"yet" used with which tense?',a:'Present Perfect'}],
+   mc:[{q:'She ___ to school every day.',o:['go','went','goes','going'],a:2},{q:'They ___ football yesterday.',o:['play','plays','played','playing'],a:2},{q:'"I have just finished." Tense?',o:['Simple Past','Present Continuous','Present Perfect','Future'],a:2}],
+   tf:[{q:'Past of "go" is "goed".',a:false},{q:'"yet" is a signal for Present Perfect.',a:true},{q:'will+base verb = Future.',a:true}],
+   es:[{q:'Write one sentence in: Simple Present, Simple Past, Present Perfect, Future Simple.',m:'Simple Present: I study English every morning. Simple Past: She visited her grandmother yesterday. Present Perfect: He has already eaten lunch. Future Simple: We will travel to Baghdad next week.'}]
+  },
+  {id:'vocab',icon:'💬',label:'Vocabulary and Word Formation',
+   les:`<h2 style="color:#d97706">💬 Vocabulary and Word Formation</h2><span class="pr-top">⭐ Most Important</span>
+    <div class="info-box top"><span class="label">⭐ Prefixes and Suffixes</span>
+      <span class="cf">Prefix</span>: un-(unhappy), re-(rewrite), dis-(disagree), mis-(misunderstand)<br>
+      <span class="cf">Suffix</span>: -ful(helpful), -less(careless), -tion(education), -er(teacher), -ly(quickly)
+    </div>
+    <div class="info-box mid"><span class="label">🔹 Synonyms and Antonyms</span>
+      Synonym=same meaning: big/large, happy/glad | Antonym=opposite: big/small, happy/sad
+    </div>
+    <p class="imp">Collocations: <span class="kw">make</span> a mistake | <span class="kw">do</span> homework | <span class="kw">take</span> a photo</p>`,
+   fl:[{q:'What does "un-" mean?',a:'"not" — unhappy=not happy'},{q:'Synonym of "brave"?',a:'courageous / fearless'},{q:'Antonym of "ancient"?',a:'modern'},{q:'"do" or "make" homework?',a:'"do" homework'}],
+   mc:[{q:'Opposite of "careless"?',o:['hopeless','careful','helpless','useless'],a:1},{q:'"mis-" means:',o:['again','not/wrong','before','after'],a:1},{q:'Synonym of "intelligent"?',o:['stupid','clever','lazy','weak'],a:1}],
+   tf:[{q:'"Unhappy" and "sad" are antonyms.',a:false},{q:'"re-" means doing something again.',a:true},{q:'"hopeful" and "hopeless" are synonyms.',a:false}],
+   es:[{q:'Create 4 words using prefixes/suffixes and explain each.',m:'1.rewrite(re-+write)=write again. 2.unhealthy(un-+healthy)=not healthy. 3.careless(care+-less)=without care. 4.teacher(teach+-er)=one who teaches.'}]
+  },
+  {id:'writing',icon:'✍️',label:'Writing: Paragraphs and Linking Words',
+   les:`<h2 style="color:#d97706">✍️ Writing: Paragraphs</h2><span class="pr-top">⭐ Most Important</span>
+    <div class="info-box top"><span class="label">⭐ Paragraph Structure</span>
+      <span class="cf">Topic Sentence</span>: main idea (1st sentence). <span class="cf">Supporting Sentences</span>: details+examples. <span class="cf">Concluding Sentence</span>: wraps up.
+    </div>
+    <div class="info-box mid"><span class="label">🔹 Linking Words</span>
+      Addition: also, moreover, furthermore | Contrast: but, however, although<br>
+      Result: so, therefore, as a result | Sequence: first, then, next, finally
+    </div>`,
+   fl:[{q:'What is a topic sentence?',a:'First sentence that states the main idea'},{q:'Linking word for contrast?',a:'however / although / but'},{q:'What does "therefore" show?',a:'Result / reason'},{q:'"furthermore" is used for:',a:'Addition'}],
+   mc:[{q:'Which word shows result?',o:['although','furthermore','therefore','firstly'],a:2},{q:'Topic sentence is usually:',o:['last sentence','a question','first sentence','a list'],a:2},{q:'"however" shows:',o:['addition','result','contrast','sequence'],a:2}],
+   tf:[{q:'"Therefore" shows contrast.',a:false},{q:'Every paragraph should focus on one main idea.',a:true},{q:'The conclusion introduces new arguments.',a:false}],
+   es:[{q:'Write a paragraph (5 sentences) about education using 3 linking words.',m:'Education is the key to a successful future. First, it gives people knowledge and skills. Moreover, it opens doors to better jobs. Furthermore, educated people help society grow. Therefore, every child deserves quality education.'}]
+  }
+]}
+};
+
+let sub='math', topic=null, qtype='flash';
+let ci=0,mi=0,ti=0,ei=0,flipped=false,stars=0;
+
+function addStar(n){
+  stars=Math.min(stars+n,50);
+  document.getElementById('stars-count').textContent=stars;
+  var s=Math.min(Math.floor(stars/5),5);
+  document.getElementById('stars-visual').textContent='⭐'.repeat(s)+'☆'.repeat(5-s);
+}
+
+function switchSubject(s,btn){
+  sub=s;topic=null;ci=mi=ti=ei=0;
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+  renderSidebar();
+  selectTopic(D[s].topics[0].id);
+}
+
+function renderSidebar(){
+  var d=D[sub],sb=document.getElementById('sidebar');
+  sb.innerHTML='<div class="sidebar-title">📚 الوحدات والدروس</div>';
+  d.topics.forEach(function(t,i){
+    var b=document.createElement('button');
+    b.className='topic-btn'+(topic===t.id?' active':'');
+    b.style.color=topic===t.id?'#fff':d.color;
+    b.style.background=topic===t.id?d.color:'';
+    b.innerHTML='<span class="num" style="background:'+d.color+'">'+(i+1)+'</span>'+t.icon+' '+t.label;
+    b.onclick=(function(id){return function(){selectTopic(id);};})(t.id);
+    sb.appendChild(b);
+  });
+}
+
+function selectTopic(id){
+  topic=id;ci=mi=ti=ei=0;flipped=false;
+  renderSidebar();
+  var d=D[sub],t=d.topics.filter(function(x){return x.id===id;})[0];
+  document.getElementById('lesson-area').innerHTML='<div class="lesson-card" style="color:'+d.color+'">'+t.les+'</div>';
+  document.getElementById('qtitle').innerHTML='🧩 اختبار: '+t.icon+' '+t.label;
+  resetQBtns();
+  renderQ();
+}
+
+function resetQBtns(){
+  qtype='flash';
+  document.querySelectorAll('.qtype-btn').forEach(function(b){b.classList.remove('active');b.style.cssText='';});
+  var f=document.getElementById('qb-flash');
+  if(f){var c=D[sub].color;f.classList.add('active');f.style.background=c;f.style.borderColor=c;f.style.color='#fff';}
+}
+
+function setQ(type,btn){
+  qtype=type;ci=mi=ti=ei=0;flipped=false;
+  document.querySelectorAll('.qtype-btn').forEach(function(b){b.classList.remove('active');b.style.cssText='';});
+  btn.classList.add('active');
+  var c=D[sub].color;
+  btn.style.background=c;btn.style.borderColor=c;btn.style.color='#fff';
+  renderQ();
+}
+
+function renderQ(){
+  if(!topic){document.getElementById('qbody').innerHTML='<p style="color:#94a3b8;padding:10px">اختر وحدة من القائمة.</p>';return;}
+  var t=D[sub].topics.filter(function(x){return x.id===topic;})[0];
+  var qb=document.getElementById('qbody');
+  if(qtype==='flash')doFlash(t,qb);
+  else if(qtype==='mcq')doMCQ(t,qb);
+  else if(qtype==='tf')doTF(t,qb);
+  else doEssay(t,qb);
+}
+
+function doFlash(t,qb){
+  var cards=t.fl;
+  if(!cards||!cards.length){qb.innerHTML='<p>لا توجد بطاقات.</p>';return;}
+  var c=cards[ci];
+  qb.innerHTML='<div class="fc-wrap" onclick="flipCard()"><div class="fc'+(flipped?' flip':'')+'" id="fc"><div class="fc-f"><div class="hint">🃏 انقر لتكشف الإجابة</div><div class="q">'+c.q+'</div></div><div class="fc-b"><div class="a">✅ '+c.a+'</div><div class="th">انقر للعودة</div></div></div></div><div class="cnav"><button onclick="navC(1)">&#8249;</button><span class="cnt">'+(ci+1)+' / '+cards.length+'</span><button onclick="navC(-1)">&#8250;</button></div><div style="text-align:center"><button class="btn bs" onclick="addStar(1);this.textContent=\'⭐ ممتاز! (+١)\'">✔ عرفت الإجابة</button></div>';
+}
+function flipCard(){flipped=!flipped;var f=document.getElementById('fc');if(f)f.classList.toggle('flip',flipped);}
+function navC(d){var c=D[sub].topics.filter(function(x){return x.id===topic;})[0].fl;ci=(ci-d+c.length)%c.length;flipped=false;renderQ();}
+
+function doMCQ(t,qb){
+  var qs=t.mc;
+  if(!qs||!qs.length){qb.innerHTML='<p>لا توجد أسئلة.</p>';return;}
+  var q=qs[mi],L=['أ','ب','ج','د'];
+  qb.innerHTML='<div class="mq">❓ '+q.q+'</div><div class="mo">'+q.o.map(function(o,i){return '<div class="mopt" id="o'+i+'" onclick="chkM('+i+','+q.a+')"><span class="ml">'+L[i]+'</span>'+o+'</div>';}).join('')+'</div><div class="qa"><button class="btn bg" onclick="navM(-1)">◀ السابق</button><span style="font-size:.76rem;color:var(--sub);align-self:center">'+(mi+1)+'/'+qs.length+'</span><button class="btn bg" onclick="navM(1)">التالي ▶</button></div>';
+}
+function chkM(chosen,ans){
+  for(var i=0;i<4;i++){var el=document.getElementById('o'+i);if(!el)continue;el.onclick=null;if(i===ans)el.classList.add('ok');if(i===chosen&&chosen!==ans)el.classList.add('no');}
+  if(chosen===ans)addStar(2);
+}
+function navM(d){var qs=D[sub].topics.filter(function(x){return x.id===topic;})[0].mc;mi=(mi+d+qs.length)%qs.length;renderQ();}
+
+function doTF(t,qb){
+  var qs=t.tf;
+  if(!qs||!qs.length){qb.innerHTML='<p>لا توجد أسئلة.</p>';return;}
+  var q=qs[ti];
+  qb.innerHTML='<div class="tq">❓ '+q.q+'</div><div class="to"><button class="tbtn t" id="tfT" onclick="chkT(true,'+q.a+')">✔ صحيح</button><button class="tbtn f" id="tfF" onclick="chkT(false,'+q.a+')">✘ خطأ</button></div><div class="qa" style="margin-top:11px"><button class="btn bg" onclick="navT(-1)">◀ السابق</button><span style="font-size:.76rem;color:var(--sub);align-self:center">'+(ti+1)+'/'+qs.length+'</span><button class="btn bg" onclick="navT(1)">التالي ▶</button></div>';
+}
+function chkT(chosen,ans){
+  var tB=document.getElementById('tfT'),fB=document.getElementById('tfF');
+  if(tB)tB.onclick=null;if(fB)fB.onclick=null;
+  if(ans===true&&tB)tB.classList.add('ok');
+  if(ans===false&&fB)fB.classList.add('ok');
+  if(chosen!==ans){if(chosen===true&&tB)tB.classList.add('no');if(chosen===false&&fB)fB.classList.add('no');}
+  if(chosen===ans)addStar(1);
+}
+function navT(d){var qs=D[sub].topics.filter(function(x){return x.id===topic;})[0].tf;ti=(ti+d+qs.length)%qs.length;renderQ();}
+
+function doEssay(t,qb){
+  var qs=t.es;
+  if(!qs||!qs.length){qb.innerHTML='<p>لا توجد أسئلة مقالية.</p>';return;}
+  var q=qs[ei];
+  qb.innerHTML='<div class="eq">✏️ '+q.q+'</div><textarea class="ea" placeholder="اكتب إجابتك هنا..."></textarea><div id="ma" class="ma"><div class="mat">📋 نموذج الإجابة:</div>'+q.m+'</div><div class="qa"><button class="btn bp" onclick="document.getElementById(\'ma\').style.display=\'block\'">💡 عرض النموذج</button><button class="btn bs" onclick="addStar(3);this.textContent=\'⭐⭐⭐ رائع!\'">✔ أجبت صحيحاً (+٣)</button><button class="btn bg" onclick="navE(1)">سؤال آخر ▶</button></div><div style="margin-top:7px;font-size:.71rem;color:var(--sub)">'+(ei+1)+'/'+qs.length+'</div>';
+}
+function navE(d){var qs=D[sub].topics.filter(function(x){return x.id===topic;})[0].es;ei=(ei+d+qs.length)%qs.length;renderQ();}
+
+(function(){renderSidebar();selectTopic(D[sub].topics[0].id);})();
+
+</script>
+</body>
+</html>
